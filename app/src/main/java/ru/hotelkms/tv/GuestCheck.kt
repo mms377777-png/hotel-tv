@@ -14,6 +14,7 @@ import java.security.MessageDigest
 object GuestCheck {
     private const val TAG = "HotelTV"
     private const val URL = "https://script.google.com/macros/s/AKfycbwX7fxIP66d1OLm4s3kOi8aadSGziVi-yyxxyvlgfndMN8XeRxLwRyWGW9WixgSF3wk/exec"
+    // проба 02.12.2026: сборка из ветки tvname без публикации в latest
     private const val PERIOD_MS = 2L * 60 * 1000
 
     @Volatile private var started = false
