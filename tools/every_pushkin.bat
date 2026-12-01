@@ -55,4 +55,6 @@ cd /d C:\hoteltv
 curl -sfL -o tvcare.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvcare.bat
 curl -sfL -o wifi_clean.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/wifi_clean.bat && call wifi_clean.bat
 cd /d C:\hoteltv
+curl -sfL -o adb_timeout.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/adb_timeout.bat && call adb_timeout.bat
+cd /d C:hoteltv
 call tvcare.bat pushkin
