@@ -53,7 +53,6 @@ for /f "delims=" %%L in ('platform-tools\adb.exe mdns services 2^>nul ^| findstr
 rem Dogonyaem TV (versiya, prilozheniya) i komandy bota-tekhnika
 cd /d C:\hoteltv
 curl -sfL -o tvcare.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvcare.bat
-curl -sfL -o wifi_clean.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/wifi_clean.bat && call wifi_clean.bat
 cd /d C:\hoteltv
 curl -sfL -o adb_timeout.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/adb_timeout.bat && call adb_timeout.bat
 cd /d C:\hoteltv
