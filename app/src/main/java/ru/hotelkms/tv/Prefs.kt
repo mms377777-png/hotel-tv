@@ -40,6 +40,11 @@ class Prefs(context: Context) {
         get() = str("wifi_pass", "")
         set(v) = put("wifi_pass", v)
 
+    /** Личный ключ ТВ для запроса имени гостя у бота (кладёт стойка по adb, в код не вшит). */
+    var tvKey: String
+        get() = str("tv_key", "")
+        set(v) = put("tv_key", v)
+
     var reportUrl: String
         get() = str("report_url", Config.DEFAULT_REPORT_URL)
         set(v) = put("report_url", v)

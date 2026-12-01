@@ -54,13 +54,28 @@ object GuestCheck {
         return d.take(6).joinToString("") { "%02x".format(it.toInt() and 0xff) }
     }
 
+    /**
+     * 02.12.2026: ТВ сам забирает имя гостя своего номера (если стойка до него не достучалась).
+     * Нужен личный ключ ТВ (tv_key), его кладёт стойка по adb; без ключа ничего не делаем. Бот отдаёт по ключу только имя этого номера.
+     */
+    private fun pullName(p: Prefs, h: String, room: String) {
+        val key = p.tvKey.trim()
+        if (key.isEmpty()) return
+        val ans = Http.getText("$URL?a=tvname&h=$h&r=" + URLEncoder.encode(room, "UTF-8") + "&k=" + URLEncoder.encode(key, "UTF-8")).trim()
+        if (ans.isEmpty() || ans == "-" || ans == "?" || ans.length > 60) return
+        if (p.guestName.trim().isNotEmpty()) return // стойка успела раньше
+        p.guestName = ans
+        Log.i(TAG, "GuestCheck: imya polucheno ot bota")
+        Journal.send(appCtx, "gost", "imya gostya polucheno ot bota samim TV")
+    }
+
     private fun check() {
         val p = Prefs(appCtx)
         val name = p.guestName.trim()
-        if (name.isEmpty()) return
         val h = hotelCode(p.hotelName) ?: return
         val room = p.room.trim()
         if (room.isEmpty()) return
+        if (name.isEmpty()) { pullName(p, h, room); return }
         val ans = Http.getText("$URL?a=tvguest&h=$h&k=hk1&r=" + URLEncoder.encode(room, "UTF-8")).trim()
         if (ans == "?" || ans.isEmpty() || ans.length > 20) return // список из 1С устарел / ответ не тот — ничего не трогаем
         val fp = fingerprint(name)
