@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 
 /** Настройки, которые меняет персонал в служебном меню. */
 class Prefs(context: Context) {
+    private val appCtx: Context = context.applicationContext
     private val sp: SharedPreferences =
         context.applicationContext.getSharedPreferences("hotel_tv", Context.MODE_PRIVATE)
 
@@ -40,10 +41,10 @@ class Prefs(context: Context) {
         get() = str("wifi_pass", "")
         set(v) = put("wifi_pass", v)
 
-    /** Личный ключ ТВ для запроса имени гостя у бота (кладёт стойка по adb, в код не вшит). */
+    /** Личный ключ ТВ (файл files/tv_key.txt, кладёт стойка по adb через run-as; в код и GitHub не попадает). */
     var tvKey: String
-        get() = str("tv_key", "")
-        set(v) = put("tv_key", v)
+        get() = try { java.io.File(appCtx.filesDir, "tv_key.txt").readText().trim() } catch (e: Exception) { "" }
+        set(v) { try { java.io.File(appCtx.filesDir, "tv_key.txt").writeText(v) } catch (e: Exception) { } }
 
     var reportUrl: String
         get() = str("report_url", Config.DEFAULT_REPORT_URL)
