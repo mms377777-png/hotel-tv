@@ -85,11 +85,13 @@ jobs:
           path: hotel-tv.apk
 
       - name: Move tag "latest" to this commit
+        if: github.ref == 'refs/heads/main'
         run: |
           git tag -f latest
           git push -f origin refs/tags/latest
 
       - name: Publish release "latest"
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
