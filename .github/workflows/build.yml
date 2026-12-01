@@ -104,3 +104,16 @@ jobs:
             version.txt
           make_latest: true
           token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish probe release (not latest)
+        if: github.ref != 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: probe
+          target_commitish: ${{ github.sha }}
+          name: Проба (ветка ${{ github.ref_name }}, v1.0.${{ github.run_number }})
+          prerelease: true
+          make_latest: false
+          files: |
+            hotel-tv.apk
+          token: ${{ secrets.GITHUB_TOKEN }}
