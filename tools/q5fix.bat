@@ -8,7 +8,7 @@ if not defined WSSID goto :eof
 set "A=platform-tools\adb.exe"
 set "D=192.168.0.249:5555"
 set "F=https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
-%A% devices | findstr /c:"%D%" | findstr /c:"device " >nul
+%A% devices | findstr /c:"%D%" | findstr /v /c:"unauthorized" | findstr /c:"device" >nul
 if errorlevel 1 goto :eof
 del w5.txt >nul 2>&1
 start "" /b cmd /c "%A% -s %D% shell dumpsys window > w5.txt 2>&1"
