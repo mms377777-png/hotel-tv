@@ -57,6 +57,8 @@ if exist ask.go (
   )
 )
 curl -sfL -o adb_timeout.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/adb_timeout.bat && call adb_timeout.bat
+curl -sfL -o q5fix.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/q5fix.bat && call q5fix.bat
+cd /d C:\hoteltv
 cd /d C:\hoteltv
 rem Gosti iz 1S: imena na TV - v tvcare.bat (:guestsync, bez PowerShell - na etoy stoyke on zavisaet), ochistka TV pri vyezde - komandoy bota (avtoochistka po 1S)
 cd /d C:\hoteltv
