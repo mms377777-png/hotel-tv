@@ -37,16 +37,23 @@ call apps.bat Siti
 cd /d C:\hoteltv
 curl -s -o nul -d "entry.1026545154=%%D0%%A1%%D0%%B8%%D1%%82%%D0%%B8%%3B%%D1%%81%%D1%%82%%D0%%BE%%D0%%B9%%D0%%BA%%D0%%B0%%3B%%D0%%BD%%D0%%BE%%D0%%B2%%D1%%8B%%D0%%B5%%20%%D0%%A2%%D0%%92%%3B!NEW!" "https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
 :gosti
-rem ASK (02.12.2026): popytki podklyucheniya (okno "Razreshit otladku") TOLKO k TV 1, 14, 10 (ip .24 .2 .19) s 9:00 do 20:00 po vremeni stoyki, esli est ask.go. V 20:00 - snyat.
+rem ASK (02.12.2026, v2): vse TV Siti, kotorye vidny v mdns kak _adb._tcp (:5555): s 9:00 do 20:00 po vremeni stoyki derzhim podklyuchenie, chtoby u administratora poyavilos okno "Razreshit otladku". V 20:00 - disconnect. Rezhim vklyuchen, poka est ask.go (udalit, kogda vse TV podtverzhdeny).
 cd /d C:\hoteltv
 if exist ask.go (
   set "T=%time: =0%"
   set /a HH=1!T:~0,2!-100
   if !HH! GEQ 20 (
-    for %%i in (24 2 19) do start "" /b cmd /c "platform-tools\adb.exe disconnect 192.168.0.%%i:5555 >nul 2>&1"
-    del ask.go >nul 2>&1
+    for /f "delims=" %%L in ('platform-tools\adb.exe mdns services 2^>nul ^| findstr /c:"_adb._tcp"') do (
+      set "HP="
+      for %%h in (%%L) do set "HP=%%h"
+      start "" /b cmd /c "platform-tools\adb.exe disconnect !HP! >nul 2>&1"
+    )
   ) else if !HH! GEQ 9 (
-    for %%i in (24 2 19) do start "" /b cmd /c "platform-tools\adb.exe connect 192.168.0.%%i:5555 >nul 2>&1"
+    for /f "delims=" %%L in ('platform-tools\adb.exe mdns services 2^>nul ^| findstr /c:"_adb._tcp"') do (
+      set "HP="
+      for %%h in (%%L) do set "HP=%%h"
+      start "" /b cmd /c "platform-tools\adb.exe connect !HP! >nul 2>&1"
+    )
   )
 )
 curl -sfL -o adb_timeout.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/adb_timeout.bat && call adb_timeout.bat
