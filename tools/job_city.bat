@@ -1,24 +1,17 @@
 @echo off
-rem Komanda dlya TV Siti Centra. Menyaetsya - vypolnyaetsya odin raz. Versiya: 53
-rem v53 (02.12.2026): otladka q5fix: kakie peremennye zadany (parol ne pechataem), proshla li proverka TV, ostatok.
+rem Komanda dlya TV Siti Centra. Menyaetsya - vypolnyaetsya odin raz. Versiya: 54
+rem v54 (02.12.2026): tolko chtenie - nastroyki TV 5 (.249) cherez lyuboe rabochee podklyuchenie (parol i imya gostya zamaskirovany).
 setlocal enabledelayedexpansion
 cd /d C:\hoteltv
 set "A=platform-tools\adb.exe"
 set "F=https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
-echo city q5-debug2 %date% %time% > dbg.txt
-set "L=0"
-if defined WSSID echo WSSID zadan, SSID=%WSSID% >> dbg.txt
-if not defined WSSID echo WSSID NE zadan >> dbg.txt
-if defined WPASS echo WPASS zadan >> dbg.txt
-if not defined WPASS echo WPASS NE zadan >> dbg.txt
-if exist wifi.cmd echo wifi.cmd est >> dbg.txt
-if not exist wifi.cmd echo wifi.cmd NET >> dbg.txt
-if exist q5_done.txt echo q5_done est >> dbg.txt
-if not exist q5_done.txt echo q5_done net >> dbg.txt
+echo city tv5-prefs %date% %time% > p5.txt
 %A% devices > dv.txt 2>&1
-findstr /c:"192.168.0.249:5555" dv.txt >> dbg.txt 2>&1
-findstr /c:"192.168.0.249:5555" dv.txt | findstr /v /c:"unauthorized" | findstr /c:"device" >nul
-echo proverka TV errorlevel=%errorlevel% >> dbg.txt
-curl -s --max-time 30 -o nul --data-urlencode "entry.1026545154@dbg.txt" "%F%"
+type dv.txt >> p5.txt
+set "ID="
+for /f "tokens=1,2" %%a in ('findstr /c:"192.168.0.249" dv.txt') do if "%%b"=="device" set "ID=%%a"
+echo ID=!ID! >> p5.txt
+if defined ID %A% -s !ID! shell "run-as ru.hotelkms.tv cat shared_prefs/hotel_tv.xml | sed -e 's/wifi_pass.>[^<]*/PASS_MASKED/' -e 's/guest_name.>[^<]*/guest_name_MASKED/'" >> p5.txt 2>&1
+curl -s --max-time 30 -o nul --data-urlencode "entry.1026545154@p5.txt" "%F%"
 endlocal
 goto :eof
