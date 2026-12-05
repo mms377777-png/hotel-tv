@@ -35,6 +35,7 @@ if not "!VV!"=="114" (
   %A% -s "!S!" shell pm grant ru.hotelkms.tv android.permission.WRITE_SECURE_SETTINGS >nul 2>&1
 )
 if "!RES!"=="ustanovka-oshibka" (
+  findstr /c:"not found" /c:"offline" pr_i.txt >nul && goto :eof
   (echo Siti;probe13;13;!RES! & type pr_i.txt) > pr_log.txt
   curl -s -o nul --data-urlencode "entry.1026545154@pr_log.txt" "%F%"
   goto :eof
