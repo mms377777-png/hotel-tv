@@ -35,9 +35,7 @@ for /f %%k in (known_sn.txt) do (
  if errorlevel 1 (
   set "R=!K8!"
   findstr /b /c:"!K8!=" tv_rooms.txt > tw_r.txt
-  set "RL="
-  set /p RL=<tw_r.txt
-  if defined RL set "R=!RL:*=!"
+  for /f "tokens=2 delims==" %%r in (tw_r.txt) do set "R=%%r"
   set "MISS=!MISS!!R!+"
  )
 )
