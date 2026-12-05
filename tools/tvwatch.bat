@@ -42,8 +42,48 @@ for /f %%k in (known_sn.txt) do (
 set "PREV=?"
 if exist tw_prev.txt set /p PREV=<tw_prev.txt
 if "!MISS!"=="" set "MISS=none+"
-if not "!MISS!"=="!PREV!" (
+rem filtr shuma (06.12.2026): pishem tolko dnem (9-22 po vremeni stoyki) i esli spisok ne menyalsya 2 tsikla podryad (TV na noch zasypayut)
+set "T=%time: =0%"
+set /a HH=1!T:~0,2!-100
+set "OKH="
+if !HH! GEQ 9 if !HH! LSS 22 set "OKH=1"
+set "CAND=?"
+if exist tw_cand.txt set /p CAND=<tw_cand.txt
+(echo !MISS!)>tw_cand.txt
+if defined OKH if "!MISS!"=="!CAND!" if not "!MISS!"=="!PREV!" (
  curl -s -o nul -m 20 -d "entry.1026545154=!PFX!TV+net+v+seti%%3B!MISS!" "%F%" && (echo !MISS!)>tw_prev.txt
+)
+rem prilozhenie ne zapushcheno / adb zavis: dlya TV v sostoyanii device (pidof v fone, marker END = adb otvetil)
+set "NOAPP="
+set "HUNG="
+set "IDX=0"
+for /f "skip=1 tokens=1,2" %%a in ('%A% devices') do if "%%b"=="device" (
+ set /a IDX+=1
+ del tw_p_!IDX!.txt >nul 2>&1
+ start "" /b cmd /c "%A% -s %%a shell pidof ru.hotelkms.tv > tw_p_!IDX!.txt 2>&1 & echo END>> tw_p_!IDX!.txt"
+ set "ID_!IDX!=%%a"
+)
+ping -n 7 127.0.0.1 >nul
+for /l %%i in (1,1,!IDX!) do (
+ set "PID="
+ if exist tw_p_%%i.txt (
+  findstr /c:"END" tw_p_%%i.txt >nul
+  if errorlevel 1 (set "HUNG=!HUNG!!ID_%%i!+") else (
+   findstr /r /c:"^[0-9]" tw_p_%%i.txt >nul
+   if errorlevel 1 set "NOAPP=!NOAPP!!ID_%%i!+"
+  )
+ ) else set "HUNG=!HUNG!!ID_%%i!+"
+)
+set "AS=!NOAPP!/!HUNG!"
+set "PA=?"
+if exist tw_pa.txt set /p PA=<tw_pa.txt
+set "CA=?"
+if exist tw_ca.txt set /p CA=<tw_ca.txt
+(echo !AS!)>tw_ca.txt
+if defined OKH if "!AS!"=="!CA!" if not "!AS!"=="!PA!" (
+ set "AM=!AS: =!"
+ set "AM=!AM::=_!"
+ curl -s -o nul -m 20 -d "entry.1026545154=!PFX!TV+app+ne+zapushcheno+%%2F+adb+zavis%%3B!AM!" "%F%" && (echo !AS!)>tw_pa.txt
 )
 rem TV 14 (.2)
 set "S14=ping0"
