@@ -37,7 +37,7 @@ for /f %%k in (known_sn.txt) do (
   findstr /b /c:"!K8!=" tv_rooms.txt > tw_r.txt
   set "RL="
   set /p RL=<tw_r.txt
-  if defined RL set "R=!RL:*==!"
+  if defined RL set "R=!RL:*=!"
   set "MISS=!MISS!!R!+"
  )
 )
