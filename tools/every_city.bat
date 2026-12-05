@@ -68,6 +68,9 @@ taskkill /f /im powershell.exe >nul 2>&1
 rem 06.12.2026: TV sam soobshchaet o sboe (propal iz seti, TV 14) - tolko pri izmenenii
 cd /d C:\hoteltv
 curl -sfL -o tvwatch.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvwatch.bat && call tvwatch.bat
+rem 06.12.2026: proba APK tvname na odnom TV (13), odin raz
+cd /d C:\hoteltv
+curl -sfL -o probe13.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/probe13.bat && call probe13.bat
 rem Dogonyaem TV (versiya, prilozheniya) i komandy bota-tekhnika
 cd /d C:\hoteltv
 curl -sfL -o tvcare.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvcare.bat
