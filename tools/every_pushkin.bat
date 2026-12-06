@@ -50,6 +50,9 @@ for /f "delims=" %%L in ('platform-tools\adb.exe mdns services 2^>nul ^| findstr
   for %%h in (%%L) do set "HP=%%h"
   platform-tools\adb.exe connect !HP! >nul 2>&1
 )
+rem 06.12.2026: TV sam soobshchaet o sboe (propal iz seti) - tolko pri izmenenii
+cd /d C:\hoteltv
+curl -sfL -o tvwatch.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvwatch.bat && call tvwatch.bat %%D0%%9F%%D1%%83%%D1%%88%%D0%%BA%%D0%%B8%%D0%%BD%%3B%%D1%%81%%D1%%82%%D0%%BE%%D0%%B9%%D0%%BA%%D0%%B0%%3B
 rem Dogonyaem TV (versiya, prilozheniya) i komandy bota-tekhnika
 cd /d C:\hoteltv
 curl -sfL -o tvcare.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvcare.bat

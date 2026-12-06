@@ -30,6 +30,9 @@ if defined NEW (
   cd /d C:\hoteltv
   curl -s -o nul --data-urlencode "entry.1026545154@install_log.txt" "%F%"
 )
+rem 06.12.2026: TV sam soobshchaet o sboe (propal iz seti) - tolko pri izmenenii
+cd /d C:\hoteltv
+curl -sfL -o tvwatch.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvwatch.bat && call tvwatch.bat Zavodskaya%%3Bstoyka%%3B
 rem Dogonyaem TV (versiya, prilozheniya) i komandy bota-tekhnika, kody sopryazheniya ot tehnika
 cd /d C:\hoteltv
 curl -sfL -o tvcare.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvcare.bat
