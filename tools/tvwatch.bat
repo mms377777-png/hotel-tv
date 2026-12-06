@@ -45,6 +45,8 @@ for /f "delims=" %%L in ('findstr /c:"_adb-tls-connect" tw_m.txt') do (
  findstr /x /c:"!QK!=!IPN!" tw_ip.txt >nul || echo !QK!=!IPN!>> tw_ip.txt
 )
 if defined LEARN for /f %%s in (tw_seen.txt) do findstr /c:"%%s" known_sn.txt >nul || echo %%s>> known_sn.txt
+rem esli mdns pust (stoyka sama ne vidit ni odnogo TV) - eto sboy skanirovaniya, a ne propazha vsekh TV: spisok ne publikuem
+for %%z in (tw_seen.txt) do if %%~zz LSS 30 goto :chkapp
 set "MISS="
 set "NSEEN=0"
 for /f %%k in (known_sn.txt) do (
@@ -77,6 +79,7 @@ if exist tw_cand.txt set /p CAND=<tw_cand.txt
 if defined OKH if "!MISS!"=="!CAND!" if not "!MISS!"=="!PREV!" (
  curl -s -o nul -m 20 -d "entry.1026545154=!PFX!TV+net+v+seti%%3B!MISS!" "%F%" && (echo !MISS!)>tw_prev.txt
 )
+:chkapp
 rem prilozhenie ne zapushcheno / adb zavis: dlya TV v sostoyanii device (pidof v fone, marker END = adb otvetil)
 set "NOAPP="
 set "HUNG="
