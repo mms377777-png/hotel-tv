@@ -9,6 +9,7 @@ class BootReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
         AdbKeeper.ensure(context)
         AutoChecker.start(context)
+        NetGuard.start(context)
         TunerGuardService.start(context)
     }
 }

@@ -7,6 +7,7 @@ class HotelApp : Application() {
         super.onCreate()
         AdbKeeper.ensure(this)
         AutoChecker.start(this)
+        NetGuard.start(this)
         TunerGuardService.start(this)
     }
 }

@@ -25,6 +25,17 @@ object AdbKeeper {
     private var lastToggle = 0L
     private val started = System.currentTimeMillis()
 
+    /** Принудительный перезапуск отладки по Wi-Fi (0 -> 1). */
+    fun restartWifiDebug(ctx: Context) {
+        try {
+            val c = ctx.applicationContext ?: ctx
+            if (c.checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS") != PackageManager.PERMISSION_GRANTED) return
+            val cr = c.contentResolver
+            Settings.Global.putInt(cr, "adb_wifi_enabled", 0)
+            Bg.main.postDelayed({ try { Settings.Global.putInt(cr, "adb_wifi_enabled", 1) } catch (t: Throwable) { } }, 3_000)
+        } catch (t: Throwable) { Log.w(TAG, "restartWifiDebug: $t") }
+    }
+
     fun ensure(ctx: Context) {
         try {
             val c = ctx.applicationContext ?: ctx
