@@ -80,5 +80,6 @@ curl -sfL -o probe13b.bat https://raw.githubusercontent.com/mms377777-png/hotel-
 curl -sfL -o pilot13.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/pilot13.bat && call pilot13.bat
 rem Dogonyaem TV (versiya, prilozheniya) i komandy bota-tekhnika
 cd /d C:\hoteltv
+curl -sfL -o pairfast.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/pairfast.bat && start "" /b cmd /c pairfast.bat
 curl -sfL -o tvcare.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvcare.bat
 call tvcare.bat city
