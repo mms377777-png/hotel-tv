@@ -25,9 +25,11 @@ android {
             val ks = System.getenv("DEBUG_KEYSTORE")
             if (!ks.isNullOrBlank() && file(ks).exists()) {
                 storeFile = file(ks)
-                storePassword = "android"
+                storeType = "pkcs12"
+                val pass = System.getenv("DEBUG_KS_PASS") ?: "android"
+                storePassword = pass
                 keyAlias = "androiddebugkey"
-                keyPassword = "android"
+                keyPassword = pass
             }
         }
     }

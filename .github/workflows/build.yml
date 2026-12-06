@@ -49,25 +49,19 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
-      # Постоянный debug-ключ: без него каждая сборка подписывалась бы новым ключом
-      # и не ставилась бы поверх предыдущей. Пароль "android" — стандартный для debug,
-      # не секрет. Для релиза владелец позже добавит свой ключ в GitHub Secrets.
-      - name: Restore debug keystore
-        uses: actions/cache@v4
-        with:
-          path: ~/.hotel-tv/debug.keystore
-          key: hotel-tv-debug-keystore-v1
-
-      - name: Create debug keystore if missing
+      # 06.12.2026: постоянный ключ подписи — секреты репозитория HOTELTV_KS_B64 (keystore PKCS12 в base64) и HOTELTV_KS_PASS.
+      # Раньше ключ жил в кэше Actions и пропал (кэш удаляется через 7 дней без обращений) — новые сборки перестали ставиться поверх старых.
+      # Копия ключа — на ПК, папка secrets/ (в git не входит). Без секретов сборка падает, а не подписывается случайным ключом.
+      - name: Restore signing keystore
+        env:
+          KS_B64: ${{ secrets.HOTELTV_KS_B64 }}
+          KS_PASS: ${{ secrets.HOTELTV_KS_PASS }}
         run: |
+          test -n "$KS_B64" && test -n "$KS_PASS"
           mkdir -p ~/.hotel-tv
-          if [ ! -f ~/.hotel-tv/debug.keystore ]; then
-            keytool -genkeypair -v -keystore ~/.hotel-tv/debug.keystore \
-              -storepass android -keypass android -alias androiddebugkey \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -dname "CN=Android Debug,O=Android,C=US"
-          fi
-          echo "DEBUG_KEYSTORE=$HOME/.hotel-tv/debug.keystore" >> "$GITHUB_ENV"
+          echo "$KS_B64" | base64 -d > ~/.hotel-tv/hoteltv.p12
+          echo "DEBUG_KEYSTORE=$HOME/.hotel-tv/hoteltv.p12" >> "$GITHUB_ENV"
+          echo "DEBUG_KS_PASS=$KS_PASS" >> "$GITHUB_ENV"
 
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
