@@ -1,5 +1,5 @@
 @echo off
-rem Komanda dlya TV Siti Centra. Menyaetsya - vypolnyaetsya odin raz. Versiya: 69
+rem Komanda dlya TV Siti Centra. Menyaetsya - vypolnyaetsya odin raz. Versiya: 70
 rem v68 (06.12.2026): spisok nochnoy perezagruzki nr_list.txt - pilot, odin TV (12, serijnik ...02589137). Perezagruzka stoyki: 04:00-04:59, raz v sutki, tolko esli ekran ne goritsya (nightreboot.bat).
 cd /d C:\hoteltv
 curl -sfL -o netdiag.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/netdiag.bat && start "" /b cmd /c netdiag.bat
