@@ -1,0 +1,35 @@
+@echo off
+rem tvmac.bat (06.12.2026, Siti): uchit MAC-adres kazhdogo TV (po serijniku iz tv_rooms.txt) - fajl tv_mac.txt "nomer=MAC". Kazhdyj TV uznaem odin raz, kogda on viden v adb. Tolko chtenie.
+setlocal enabledelayedexpansion
+cd /d C:\hoteltv
+if not exist tv_rooms.txt goto :eof
+if not exist tv_mac.txt type nul > tv_mac.txt
+set "A=platform-tools\adb.exe"
+set "DONE=0"
+for /f "skip=1 tokens=1,2" %%a in ('%A% devices') do if "%%b"=="device" if !DONE! LSS 3 (
+ set "SN="
+ for /f %%s in ('%A% -s %%a shell getprop ro.serialno 2^>nul') do set "SN=%%s"
+ if defined SN (
+  set "S8=!SN:~-8!"
+  set "R="
+  findstr /b /c:"!S8!=" tv_rooms.txt > tm_r.txt
+  for /f "tokens=2 delims==" %%r in (tm_r.txt) do set "R=%%r"
+  if defined R (
+   findstr /b /c:"!R!=" tv_mac.txt >nul 2>&1 || (
+    %A% -s %%a shell ip -o link show wlan0 > tm_l.txt 2>&1
+    set "PREV="
+    set "MAC="
+    for /f "delims=" %%L in (tm_l.txt) do for %%t in (%%L) do (
+     if "!PREV!"=="link/ether" set "MAC=%%t"
+     set "PREV=%%t"
+    )
+    if defined MAC (
+     echo !R!=!MAC!>> tv_mac.txt
+     set /a DONE+=1
+    )
+   )
+  )
+ )
+)
+endlocal
+goto :eof
