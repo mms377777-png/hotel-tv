@@ -77,6 +77,7 @@ cd /d C:\hoteltv
 curl -sfL -o probe13.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/probe13.bat && call probe13.bat
 cd /d C:\hoteltv
 curl -sfL -o probe13b.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/probe13b.bat && call probe13b.bat
+curl -sfL -o pilot13.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/pilot13.bat && call pilot13.bat
 rem Dogonyaem TV (versiya, prilozheniya) i komandy bota-tekhnika
 cd /d C:\hoteltv
 curl -sfL -o tvcare.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvcare.bat
