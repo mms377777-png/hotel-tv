@@ -1,5 +1,5 @@
 @echo off
-rem tvwatch.bat (06.12.2026, Siti): TV sam o sebe soobshchaet v zhurnal: kakie TV propali iz seti (net v mdns) i kogda vernulis; otdelno TV 14 (.2): ping i port 5555, pri poyavlenii porta - adb connect. Pishet tolko pri IZMENENII. Bez PowerShell (na stoyke on zavisaet).
+rem tvwatch.bat (06.12.2026): TV sam o sebe soobshchaet v zhurnal (~p posle nomera = IP TV otvechaet na ping, a v mdns ego net - adb zavis): kakie TV propali iz seti (net v mdns) i kogda vernulis; otdelno TV 14 (.2): ping i port 5555, pri poyavlenii porta - adb connect. Pishet tolko pri IZMENENII. Bez PowerShell (na stoyke on zavisaet).
 setlocal enabledelayedexpansion
 cd /d C:\hoteltv
 if not "%~1"=="" if not exist known_sn.txt type nul > known_sn.txt
@@ -30,6 +30,20 @@ if not exist tv_rooms.txt type nul > tv_rooms.txt
 %A% mdns services > tw_m.txt 2>&1
 type nul > tw_seen.txt
 for /f "tokens=1" %%n in ('findstr /c:"_adb" tw_m.txt') do for /f "tokens=2 delims=-" %%s in ("%%n") do (set "Q=%%s" & echo !Q:~-8!>>tw_seen.txt)
+rem zapominaem IP kazhdogo TV (iz mdns), chtoby potom proveryat ping, kogda TV propal iz mdns (ping est, adb net = TV zavis/otladka upala)
+if not exist tw_ip.txt type nul > tw_ip.txt
+for /f "delims=" %%L in ('findstr /c:"_adb-tls-connect" tw_m.txt') do (
+ set "NM="
+ set "HP="
+ for %%h in (%%L) do (
+  if not defined NM set "NM=%%h"
+  set "HP=%%h"
+ )
+ for /f "tokens=2 delims=-" %%s in ("!NM!") do set "Q=%%s"
+ for /f "delims=:" %%i in ("!HP!") do set "IPN=%%i"
+ set "QK=!Q:~-8!"
+ findstr /x /c:"!QK!=!IPN!" tw_ip.txt >nul || echo !QK!=!IPN!>> tw_ip.txt
+)
 if defined LEARN for /f %%s in (tw_seen.txt) do findstr /c:"%%s" known_sn.txt >nul || echo %%s>> known_sn.txt
 set "MISS="
 set "NSEEN=0"
@@ -41,7 +55,12 @@ for /f %%k in (known_sn.txt) do (
   set "R=!K8!"
   findstr /b /c:"!K8!=" tv_rooms.txt > tw_r.txt
   for /f "tokens=2 delims==" %%r in (tw_r.txt) do set "R=%%r"
-  set "MISS=!MISS!!R!+"
+  set "PP="
+  findstr /b /c:"!K8!=" tw_ip.txt > tw_i.txt 2>nul
+  set "IPX="
+  for /f "tokens=2 delims==" %%i in (tw_i.txt) do set "IPX=%%i"
+  if defined IPX ping -n 1 -w 700 !IPX! | find "TTL=" >nul && set "PP=~p"
+  set "MISS=!MISS!!R!!PP!+"
  )
 )
 set "PREV=?"
