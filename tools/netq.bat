@@ -5,7 +5,7 @@ cd /d C:\hoteltv
 set "A=platform-tools\adb.exe"
 set "F=https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
 rem 100 pingov parallelno v fon
-for %%i in (26 27 2 12 249 58) do start "" /b cmd /c "ping -n 100 -w 1000 192.168.0.%%i | find /c ""TTL="" > nq_p%%i.txt"
+for %%i in (26 27 2 12 249 58) do start "" /b cmd /c "ping -n 100 -w 1000 192.168.0.%%i > nq_p%%i.txt"
 %A% mdns services > nq_m.txt 2>&1
 > nq_o.txt echo Siti,netq,%date% %time%
 echo --- mdns tls-connect: >> nq_o.txt
@@ -33,7 +33,7 @@ ping -n 110 127.0.0.1 >nul
 > nq_o2.txt echo Siti,netq2,ping TTL-otvetov iz 100
 for %%i in (26 27 2 12 249 58) do (
  set "C=?"
- if exist nq_p%%i.txt set /p C=<nq_p%%i.txt
+ if exist nq_p%%i.txt for /f "tokens=2 delims=:" %%c in ('find /c "TTL=" nq_p%%i.txt') do set "C=%%c"
  echo .%%i !C! >> nq_o2.txt
 )
 curl -s -o nul -m 30 --data-urlencode "entry.1026545154@nq_o2.txt" "%F%"
