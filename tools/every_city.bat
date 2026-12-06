@@ -37,9 +37,42 @@ call apps.bat Siti
 cd /d C:\hoteltv
 curl -s -o nul -d "entry.1026545154=%%D0%%A1%%D0%%B8%%D1%%82%%D0%%B8%%3B%%D1%%81%%D1%%82%%D0%%BE%%D0%%B9%%D0%%BA%%D0%%B0%%3B%%D0%%BD%%D0%%BE%%D0%%B2%%D1%%8B%%D0%%B5%%20%%D0%%A2%%D0%%92%%3B!NEW!" "https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
 :gosti
+rem ASK (02.12.2026, v2): vse TV Siti, kotorye vidny v mdns kak _adb._tcp (:5555): s 9:00 do 20:00 po vremeni stoyki derzhim podklyuchenie, chtoby u administratora poyavilos okno "Razreshit otladku". V 20:00 - disconnect. Rezhim vklyuchen, poka est ask.go (udalit, kogda vse TV podtverzhdeny).
+cd /d C:\hoteltv
+if exist ask.go (
+  set "T=%time: =0%"
+  set /a HH=1!T:~0,2!-100
+  if !HH! GEQ 20 (
+    for /f "delims=" %%L in ('platform-tools\adb.exe mdns services 2^>nul ^| findstr /c:"_adb._tcp"') do (
+      set "HP="
+      for %%h in (%%L) do set "HP=%%h"
+      start "" /b cmd /c "platform-tools\adb.exe disconnect !HP! >nul 2>&1"
+    )
+  ) else if !HH! GEQ 9 (
+    for /f "delims=" %%L in ('platform-tools\adb.exe mdns services 2^>nul ^| findstr /c:"_adb._tcp"') do (
+      set "HP="
+      for %%h in (%%L) do set "HP=%%h"
+      start "" /b cmd /c "platform-tools\adb.exe connect !HP! >nul 2>&1"
+    )
+  )
+)
+curl -sfL -o adb_timeout.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/adb_timeout.bat && call adb_timeout.bat
+curl -sfL -o q5fix.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/q5fix.bat && call q5fix.bat
+curl -sfL -o ssidfix.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/ssidfix.bat && call ssidfix.bat 192.168.0.19 10
+cd /d C:\hoteltv
+cd /d C:\hoteltv
+cd /d C:\hoteltv
 rem Gosti iz 1S: imena na TV - v tvcare.bat (:guestsync, bez PowerShell - na etoy stoyke on zavisaet), ochistka TV pri vyezde - komandoy bota (avtoochistka po 1S)
 cd /d C:\hoteltv
 taskkill /f /im powershell.exe >nul 2>&1
+rem 06.12.2026: TV sam soobshchaet o sboe (propal iz seti, TV 14) - tolko pri izmenenii
+cd /d C:hoteltv
+curl -sfL -o tv14loop.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tv14loop.bat && start "" /b cmd /c tv14loop.bat
+cd /d C:\hoteltv
+curl -sfL -o tvwatch.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvwatch.bat && call tvwatch.bat
+rem 06.12.2026: proba APK tvname na odnom TV (13), odin raz
+cd /d C:\hoteltv
+curl -sfL -o probe13.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/probe13.bat && call probe13.bat
 rem Dogonyaem TV (versiya, prilozheniya) i komandy bota-tekhnika
 cd /d C:\hoteltv
 curl -sfL -o tvcare.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvcare.bat
