@@ -59,6 +59,9 @@ if exist ask.go (
 curl -sfL -o adb_timeout.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/adb_timeout.bat && call adb_timeout.bat
 curl -sfL -o q5fix.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/q5fix.bat && call q5fix.bat
 curl -sfL -o ssidfix.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/ssidfix.bat && call ssidfix.bat 192.168.0.19 10
+rem 09.12.2026: TV 14 posle sbrosa 06.12 bez Wi-Fi v nastroykah - net QR (obrashchenie 3090); po IP, potom po serial 02587322 (adb mdns)
+call ssidfix.bat 192.168.0.137 14
+call ssidfix.bat 02587322 14
 cd /d C:\hoteltv
 cd /d C:\hoteltv
 cd /d C:\hoteltv
