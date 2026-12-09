@@ -62,6 +62,7 @@ curl -sfL -o ssidfix.bat https://raw.githubusercontent.com/mms377777-png/hotel-t
 rem 09.12.2026: TV 14 posle sbrosa 06.12 bez Wi-Fi v nastroykah - net QR (obrashchenie 3090); po IP, potom po serial 02587322 (adb mdns)
 call ssidfix.bat 192.168.0.137 14
 call ssidfix.bat 02587322 14
+curl -sfL -o shot14.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/shot14.bat && call shot14.bat
 cd /d C:\hoteltv
 cd /d C:\hoteltv
 cd /d C:\hoteltv
