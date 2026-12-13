@@ -19,10 +19,16 @@ for /f "skip=1 tokens=1,2" %%a in ('%A% devices') do if "%%b"=="device" if !DONE
   echo %%a SN=!SN! S8=!S8! R=!R!>> tm_dbg.txt
   if defined R (
    findstr /b /c:"!R!=" tv_mac.txt >nul 2>&1 || (
-    %A% -s %%a shell ip link show wlan0 > tm_l.txt 2>&1
+    %A% -s %%a shell cat /sys/class/net/wlan0/address > tm_l.txt 2>&1
     set "MAC="
-    for /f "tokens=1,2" %%x in ('findstr /c:"link/ether" tm_l.txt') do set "MAC=%%y"
-    if not defined MAC (echo NOMAC !R!>> tm_dbg.txt & type tm_l.txt >> tm_dbg.txt)
+    for /f %%m in (tm_l.txt) do set "MAC=%%m"
+    if defined MAC (echo !MAC!| findstr /r /i "^[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$" >nul 2>&1 || set "MAC=")
+    if not defined MAC (
+     %A% -s %%a shell getprop ro.boot.wifimacaddr > tm_l2.txt 2>&1
+     for /f %%m in (tm_l2.txt) do set "MAC=%%m"
+     if defined MAC (echo !MAC!| findstr /r /i "^[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$" >nul 2>&1 || set "MAC=")
+    )
+    if not defined MAC (echo NOMAC !R!>> tm_dbg.txt & type tm_l.txt >> tm_dbg.txt & type tm_l2.txt >> tm_dbg.txt)
     if defined MAC (
      echo !R!=!MAC!>> tv_mac.txt
      set /a DONE+=1
