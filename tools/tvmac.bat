@@ -19,13 +19,10 @@ for /f "skip=1 tokens=1,2" %%a in ('%A% devices') do if "%%b"=="device" if !DONE
   echo %%a SN=!SN! S8=!S8! R=!R!>> tm_dbg.txt
   if defined R (
    findstr /b /c:"!R!=" tv_mac.txt >nul 2>&1 || (
-    %A% -s %%a shell ip -o link show wlan0 > tm_l.txt 2>&1
-    set "PREV="
+    %A% -s %%a shell ip link show wlan0 > tm_l.txt 2>&1
     set "MAC="
-    for /f "delims=" %%L in (tm_l.txt) do for %%t in (%%L) do (
-     if "!PREV!"=="link/ether" set "MAC=%%t"
-     set "PREV=%%t"
-    )
+    for /f "tokens=1,2" %%x in ('findstr /c:"link/ether" tm_l.txt') do set "MAC=%%y"
+    if not defined MAC (echo NOMAC !R!>> tm_dbg.txt & type tm_l.txt >> tm_dbg.txt)
     if defined MAC (
      echo !R!=!MAC!>> tv_mac.txt
      set /a DONE+=1
@@ -40,6 +37,10 @@ if !DONE! GTR 0 (
  curl -s -o nul -m 30 --data-urlencode "entry.1026545154@tm_up.txt" "https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
 )
 :dbgup
+if exist tm_dbg.txt findstr /c:"NOMAC" tm_dbg.txt >nul 2>&1 && if not exist tm_e_%date:~-10%.txt (
+ echo x> tm_e_%date:~-10%.txt
+ curl -s -o nul -m 30 --data-urlencode "entry.1026545154@tm_dbg.txt" "https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
+)
 if exist tm_dbg.txt if not exist tm_d_%date:~-10%.txt (
  echo x> tm_d_%date:~-10%.txt
  curl -s -o nul -m 30 --data-urlencode "entry.1026545154@tm_dbg.txt" "https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
