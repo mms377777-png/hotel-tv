@@ -31,5 +31,10 @@ for /f "skip=1 tokens=1,2" %%a in ('%A% devices') do if "%%b"=="device" if !DONE
   )
  )
 )
+if !DONE! GTR 0 (
+ > tm_up.txt echo Siti,tv_mac,%date% %time%
+ type tv_mac.txt >> tm_up.txt
+ curl -s -o nul -m 30 --data-urlencode "entry.1026545154@tm_up.txt" "https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
+)
 endlocal
 goto :eof
