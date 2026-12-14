@@ -29,6 +29,7 @@ for /f "skip=1 tokens=1,2" %%a in ('%A% devices') do if "%%b"=="device" if !DONE
      if defined MAC (echo !MAC!| findstr /r /i "^[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]$" >nul 2>&1 || set "MAC=")
     )
     if not defined MAC (echo NOMAC !R!>> tm_dbg.txt & type tm_l.txt >> tm_dbg.txt & type tm_l2.txt >> tm_dbg.txt)
+    echo MAC !R! !MAC!>> tm_dbg.txt
     if defined MAC (
      echo !R!=!MAC!>> tv_mac.txt
      set /a DONE+=1
@@ -43,12 +44,10 @@ if !DONE! GTR 0 (
  curl -s -o nul -m 30 --data-urlencode "entry.1026545154@tm_up.txt" "https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
 )
 :dbgup
-if exist tm_dbg.txt findstr /c:"NOMAC" tm_dbg.txt >nul 2>&1 && if not exist tm_e_%date:~-10%.txt (
- echo x> tm_e_%date:~-10%.txt
- curl -s -o nul -m 30 --data-urlencode "entry.1026545154@tm_dbg.txt" "https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
-)
-if exist tm_dbg.txt if not exist tm_d_%date:~-10%.txt (
- echo x> tm_d_%date:~-10%.txt
+set "HH=%time:~0,2%"
+set "HH=%HH: =0%"
+if exist tm_dbg.txt if not exist tm_h_%date:~-10%_%HH%.txt (
+ echo x> tm_h_%date:~-10%_%HH%.txt
  curl -s -o nul -m 30 --data-urlencode "entry.1026545154@tm_dbg.txt" "https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
 )
 del tm_dbg.txt >nul 2>&1
