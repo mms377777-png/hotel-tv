@@ -33,7 +33,7 @@ W "== PROCESSY (ne sistemnye)"
 Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -and $_.ExecutablePath -notmatch '\\Windows\\' } | Sort-Object ExecutablePath -Unique | ForEach-Object { W ("R | {0} | {1}" -f $_.Name, $_.ExecutablePath) }
 
 W "== SLUZHBY (ne Microsoft, po puti)"
-Get-CimInstance Win32_Service | Where-Object { $_.PathName -and $_.PathName -notmatch '\\Windows\\' } | ForEach-Object { W ("S | {0} | {1} | {2} | {3}" -f $_.Name, $_.State, $_.StartMode, $_.PathName) }
+Get-CimInstance Win32_Service | Where-Object { $_.PathName -and $_.PathName -notmatch '\\Windows\\' -and $_.Name -notmatch 'Tunnel|Amnezia|WireGuard' } | ForEach-Object { $pp = ($_.PathName -split "`n")[0]; if ($pp.Length -gt 160) { $pp = $pp.Substring(0,160) }; W ("S | {0} | {1} | {2} | {3}" -f $_.Name, $_.State, $_.StartMode, $pp) }
 
 W "== USB / PnP ustroystva (vse prisutstvuyushchie, krome sistemnyh klassov)"
 Get-CimInstance Win32_PnPEntity | Where-Object { $_.DeviceID -match '^(USB|HID|FTDIBUS|USBSTOR)' -or $_.Name -match $kw -or $_.PNPClass -eq 'Ports' } | Sort-Object DeviceID | ForEach-Object {
