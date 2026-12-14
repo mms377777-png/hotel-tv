@@ -1,8 +1,8 @@
 @echo off
-rem Komanda dlya stoyki Pushkina. Menyaetsya - vypolnyaetsya odin raz. Versiya: 47
-rem v47 (14.12.2026, podchat "Zamki"): v Desktop\1c.rdp vklyuchit' redirectcomports:i:1 (kopiya 1c.rdp.bak_zamki) -> zhurnal "Pushkin;zamki_rdpcom".
-rem Tekushchee podklyuchenie ne trogaet, srabotaet pri sleduyushchem vhode. TV ne trogaet.
+rem Komanda dlya stoyki Pushkina. Menyaetsya - vypolnyaetsya odin raz. Versiya: 48
+rem v48 (15.12.2026, podchat "Zamki"): RedirectionWarningDialogVersion=1 (staroe okno RDP, porty iz 1c.rdp) + opis avtozapuska Lock Commander -> zhurnal "Pushkin;zamki_rdpdlg".
+rem TV ne trogaet.
 cd /d C:\hoteltv
-curl -sfL -o zamki_rdpcom.ps1 https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/zamki_rdpcom.ps1
-start "hoteltv-zamki" /min powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\hoteltv\zamki_rdpcom.ps1 Pushkin
+curl -sfL -o zamki_rdpdlg.ps1 https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/zamki_rdpdlg.ps1
+start "hoteltv-zamki" /min powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\hoteltv\zamki_rdpdlg.ps1 Pushkin
 goto :eof
