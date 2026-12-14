@@ -1,7 +1,7 @@
 @echo off
-rem Komanda dlya stoyki Pushkina. Menyaetsya - vypolnyaetsya odin raz. Versiya: 50
-rem v50 (v49 - oshibka kodirovki) (15.12.2026, podchat "Zamki"): v48 ne smog HKLM (net prav). Proverka: v Administratorah li Pushkin; proba HKCU-politiki RDP -> zhurnal "Pushkin;zamki_adm". TV ne trogaet.
+rem Komanda dlya stoyki Pushkina. Menyaetsya - vypolnyaetsya odin raz. Versiya: 51
+rem v51 (15.12.2026, podchat "Zamki"): Pushkin - administrator, UAC bez zaprosa (ConsentPromptBehaviorAdmin=0) - zapuskaem zamki_rdpdlg.ps1 s povysheniem: RedirectionWarningDialogVersion=1 (porty RDP dlya enkodera). Zhurnal "Pushkin;zamki_rdpdlg". TV ne trogaet.
 cd /d C:\hoteltv
-curl -sfL -o zamki_adm.ps1 https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/zamki_adm.ps1
-start "hoteltv-zamki" /min powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\hoteltv\zamki_adm.ps1 Pushkin
+curl -sfL -o zamki_rdpdlg.ps1 https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/zamki_rdpdlg.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process powershell -Verb RunAs -WindowStyle Hidden -ArgumentList '-NoProfile -ExecutionPolicy Bypass -File C:\hoteltv\zamki_rdpdlg.ps1 Pushkin'"
 goto :eof
