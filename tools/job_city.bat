@@ -1,8 +1,10 @@
 @echo off
-rem Komanda dlya TV Siti Centra. Menyaetsya - vypolnyaetsya odin raz. Versiya: 74
-rem v68 (06.12.2026): spisok nochnoy perezagruzki nr_list.txt - pilot, odin TV (12, serijnik ...02589137). Perezagruzka stoyki: 04:00-04:59, raz v sutki, tolko esli ekran ne goritsya (nightreboot.bat).
+rem Komanda dlya stoyki Siti Centra. Menyaetsya - vypolnyaetsya odin raz. Versiya: 75
+rem v75 (14.12.2026, podchat "Zamki"): opis' ostatkov kitayskoy programmy zamkov i enkodera, bazy, RDP (tolko chtenie) -> zhurnal "City;zamki*".
+rem TV ne trogaet. Predydushchaya komanda TV - v74 (tvtable, 06.12), ona uzhe vypolnena.
 cd /d C:\hoteltv
-curl -sfL -o tvtable.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvtable.bat && start "" /b cmd /c tvtable.bat
-> nr_list.txt echo 02589137
-curl -s --max-time 30 -o nul -d "entry.1026545154=%%D0%%A1%%D0%%B8%%D1%%82%%D0%%B8%%3B%%D1%%81%%D1%%82%%D0%%BE%%D0%%B9%%D0%%BA%%D0%%B0%%3Bnr_list+pilot+12" "https://docs.google.com/forms/d/e/1FAIpQLSfXzkDXmGLQtI09w-_gq9A0RSOpuXFn2ERCkWprVoqvEYPPQw/formResponse"
+curl -sfL -o zamki_inv.ps1 https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/zamki_inv.ps1
+curl -sfL -o zamki_db.ps1 https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/zamki_db.ps1
+curl -sfL -o zamki_rdp.ps1 https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/zamki_rdp.ps1
+start "hoteltv-zamki" /min cmd /c "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\hoteltv\zamki_inv.ps1 City & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\hoteltv\zamki_db.ps1 City & powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File C:\hoteltv\zamki_rdp.ps1 City"
 goto :eof

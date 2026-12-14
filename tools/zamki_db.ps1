@@ -51,11 +51,13 @@ public static class Sq {
 
 W "== Fayly Lock Commander"
 $cand = @('C:\ProgramData\Iron Logic','C:\Program Files (x86)\Iron Logic')
+$kwd = 'lock|card|hotel|rfid|mifare|encod|prousb|adel|orbita|locstar|bonwin|motolong|hune|hsu|be-tech|zamk'
+foreach ($r in 'C:\Program Files','C:\Program Files (x86)','C:\ProgramData','C:\','D:\') { Get-ChildItem $r -Directory -Depth 1 | Where-Object { $_.Name -match $kwd -and $_.FullName -notmatch 'hoteltv|Windows' } | ForEach-Object { $cand += $_.FullName } }
 Get-ChildItem 'C:\Users' -Directory | ForEach-Object { $cand += "$($_.FullName)\AppData\Roaming\Iron Logic"; $cand += "$($_.FullName)\AppData\Local\Iron Logic"; $cand += "$($_.FullName)\AppData\Local\VirtualStore\Program Files (x86)\Iron Logic"; $cand += "$($_.FullName)\Documents" }
 if ($st -eq 'test') { $cand = @($env:ZTEST) }
 $dbs = @()
 foreach ($c in $cand) {
-  Get-ChildItem $c -File -Recurse -Depth 3 | Where-Object { $c -notlike '*Documents' -or $_.Name -match 'lock|iron|\.db$|\.sqlite' } | ForEach-Object {
+  Get-ChildItem $c -File -Recurse -Depth 3 | Where-Object { $c -notlike '*Documents' -or $_.Name -match 'lock|iron|\.db$|\.sqlite|\.mdb$' } | Select-Object -First 150 | ForEach-Object {
     W ("F | {0} | {1} | {2}" -f $_.FullName, $_.Length, $_.LastWriteTime.ToString('s'))
     $h = [System.IO.File]::Open($_.FullName, 'Open', 'Read', 'ReadWrite'); $b = New-Object byte[] 16; [void]$h.Read($b, 0, 16); $h.Close()
     if ([System.Text.Encoding]::ASCII.GetString($b) -like 'SQLite format 3*') { $dbs += $_.FullName }
