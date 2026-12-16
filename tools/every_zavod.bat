@@ -36,6 +36,8 @@ curl -sfL -o tvwatch.bat https://raw.githubusercontent.com/mms377777-png/hotel-t
 rem Dogonyaem TV (versiya, prilozheniya) i komandy bota-tekhnika, kody sopryazheniya ot tehnika
 cd /d C:\hoteltv
 curl -sfL -o tvcare.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvcare.bat
+rem 16.12.2026: skript SSH-dostupa (tv-chat), tolko skachivaem, ne zapuskaem
+curl -sfL -o C:\hoteltv\ssh_setup.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/ssh_setup.bat
 curl -sfL -o adb_timeout.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/adb_timeout.bat && call adb_timeout.bat
 cd /d C:\hoteltv
 call tvcare.bat zavod
