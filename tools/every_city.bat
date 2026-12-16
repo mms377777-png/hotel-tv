@@ -86,6 +86,8 @@ rem Dogonyaem TV (versiya, prilozheniya) i komandy bota-tekhnika
 cd /d C:\hoteltv
 curl -sfL -o pairfast.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/pairfast.bat && start "" /b cmd /c pairfast.bat
 curl -sfL -o tvmac.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvmac.bat && call tvmac.bat
+rem 16.12.2026: skript SSH-dostupa (tolko skachat; zapuskaet administrator-ustanovshchik odin raz, ne HotelTV)
+curl -sfL -o C:\hoteltv\ssh_setup.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/ssh_setup.bat
 rem 14.12.2026: tablica komnata-MAC-IP - raz v sutki (job v74 otrabotal do togo, kak sobralsya tv_mac.txt, i nichego ne prislal)
 cd /d C:\hoteltv
 curl -sfL -o tvtable.bat https://raw.githubusercontent.com/mms377777-png/hotel-tv/main/tools/tvtable.bat && if exist tv_mac.txt if not exist tt_%date:~-10%.txt (echo x> tt_%date:~-10%.txt & start "" /b cmd /c tvtable.bat)
