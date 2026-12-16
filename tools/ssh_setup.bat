@@ -40,7 +40,8 @@ net start sshd >nul 2>&1
 rem klyuch tunnelya (sozdaetsya zdes, chastnyj ne uhodit nikuda)
 if not exist ssh\tun_key (
   "%SSHDIR%\ssh-keygen.exe" -q -t ed25519 -N "" -C "tunnel-%HOTEL%" -f C:\hoteltv\ssh\tun_key
-  icacls C:\hoteltv\ssh\tun_key /inheritance:r /grant:r "*S-1-5-18:F" >nul
+  icacls C:\hoteltv\ssh\tun_key /inheritance:r /grant:r "*S-1-5-18:F" "*S-1-5-32-544:F" >nul
+  icacls C:\hoteltv\ssh\tun_key /remove:g "%COMPUTERNAME%\%USERNAME%" >nul 2>&1
 )
 > ssh\known_hosts echo [srv.inkms.ru]:48522 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFvQnRJEGUftgYgOG5ykqZPaLBUrRch6OIUsepZ9rKKi
 > tun.bat echo @echo off
