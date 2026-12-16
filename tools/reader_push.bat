@@ -30,7 +30,9 @@ if !CNT! GEQ 60 goto :eof
 if !ERR! GEQ 3 goto :eof
 findstr /x /c:"%~2;%~t1;%~z1" reader_pushed.txt >nul && goto :eof
 if exist reader_resp.txt del reader_resp.txt
-curl -sL --max-time 90 -o reader_resp.txt "!URL!" --url-query "a=reader" --url-query "h=!H!" --url-query "k=!KEY!" --url-query "n=%~2" --url-query "m=%~t1" -H "Content-Type: text/plain; charset=utf-8" --data-binary "@%~1"
+set "MM=" & set "TT=%~t1"
+for /f "tokens=1-5 delims=.: " %%a in ("!TT!") do (set "HH=0%%d" & set "MM=%%c%%b%%a!HH:~-2!%%e")
+curl -sL --max-time 90 -o reader_resp.txt "!URL!" --url-query "a=reader" --url-query "h=!H!" --url-query "k=!KEY!" --url-query "n=%~2" --url-query "m=!MM!" -H "Content-Type: text/plain; charset=utf-8" --data-binary "@%~1"
 findstr /c:"\"ok\":true" reader_resp.txt >nul
 if errorlevel 1 (set /a ERR+=1 & goto :eof)
 (echo %~2;%~t1;%~z1)>> reader_pushed.txt
