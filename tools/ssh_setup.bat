@@ -29,9 +29,9 @@ rem sshd_config: slushaem tolko 127.0.0.1, tolko klyuch
 >> "%ProgramData%\ssh\sshd_config" echo KbdInteractiveAuthentication no
 >> "%ProgramData%\ssh\sshd_config" echo AllowTcpForwarding no
 >> "%ProgramData%\ssh\sshd_config" echo AuthorizedKeysFile .ssh/authorized_keys
+>> "%ProgramData%\ssh\sshd_config" echo Subsystem sftp sftp-server.exe
 >> "%ProgramData%\ssh\sshd_config" echo Match Group administrators
 >> "%ProgramData%\ssh\sshd_config" echo     AuthorizedKeysFile __PROGRAMDATA__/ssh/administrators_authorized_keys
->> "%ProgramData%\ssh\sshd_config" echo Subsystem sftp sftp-server.exe
 rem klyuch mini-PK (publichnyj)
 > "%ProgramData%\ssh\administrators_authorized_keys" echo ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN3UYC77ftCLFziNC3azKHyelXn+WSDrx6/dOJ7lpGZ5 minipc-stoyki
 icacls "%ProgramData%\ssh\administrators_authorized_keys" /inheritance:r /grant "*S-1-5-32-544:F" /grant "*S-1-5-18:F" >nul
